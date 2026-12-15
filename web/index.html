@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Supplier Price Compare (Landed) &middot; Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Landed Price <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your price book is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail &middot; kirana, sari-sari and small grocers &middot; India and the Philippines</p>
+    <h1>What each supplier actually costs you, once the scheme is counted</h1>
+    <p class="lede">&ldquo;Buy 10 get 1 free&rdquo; means you pay for ten and receive eleven: &#8377;10.00 a packet is &#8377;9.09 landed, and it beats &#8377;9.80 flat. Add a &#8377;200 delivery charge, a case size nobody stated and thirty days&rsquo; credit, and the cheapest source is not the one on the lowest sheet. This tool works it out, shows every step, and <strong>refuses to compare what cannot be reconciled</strong>.</p>
+    <div class="who">
+      <span class="pill">Kirana, sari-sari, small self-service grocers</span>
+      <span class="pill reg">No rates asserted &mdash; every figure comes off a price you entered</span>
+      <span class="pill">Your suppliers&rsquo; prices never leave this machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="buylist">This week&rsquo;s buy-list <span class="hint">what the shop needs</span></label>
+      <select id="buylist"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">which day to judge prices by</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="compare" aria-pressed="true">Compare &amp; buy-list</button>
+    <button type="button" data-tab="week" aria-pressed="false">What we need</button>
+    <button type="button" data-tab="prices" aria-pressed="false">Price book</button>
+    <button type="button" data-tab="suppliers" aria-pressed="false">Suppliers</button>
+    <button type="button" data-tab="items" aria-pressed="false">Items</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ─────────────────────────── compare ─────────────────────────── -->
+  <section class="panel" id="panel-compare">
+    <div class="row3">
+      <div class="field">
+        <label for="tax-mode">Compare on <span class="hint">tax footing</span></label>
+        <select id="tax-mode">
+          <option value="exclusive">Before tax</option>
+          <option value="inclusive">Inclusive of tax</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="delivery-mode">Carriage <span class="hint">counted or not</span></label>
+        <select id="delivery-mode">
+          <option value="delivered">Delivered to the shop</option>
+          <option value="collected">Goods only &mdash; you fetch it</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow tight">
+          <button class="btn ghost" type="button" id="export-split">Export split list</button>
+          <button class="btn ghost" type="button" id="export-single">Export one-supplier list</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="basisline" id="basis-line"></p>
+    <p class="note" id="credit-note"></p>
+
+    <ul class="warnlist" id="warnings"></ul>
+    <div class="note strong" id="no-price" hidden></div>
+
+    <div class="awards" id="awards"></div>
+    <div class="contrast" id="contrast" hidden></div>
+
+    <h3 class="sub">Every price, on that footing</h3>
+    <p class="hint">A landed unit price is the list price with the trade discount off, the pack size converted, the free goods folded in and the tax put on the footing above. Carriage is <em>not</em> in it &mdash; it is charged once an order, and it is counted once per supplier in the totals. Click a figure to see how it was arrived at.</p>
+    <div class="tablewrap">
+      <table class="breakdown matrix" id="matrix"></table>
+    </div>
+
+    <div class="excluded" id="excluded" hidden></div>
+  </section>
+
+  <!-- ─────────────────────────── the week ─────────────────────────── -->
+  <section class="panel" id="panel-week" hidden>
+    <h3 class="sub">The buy-list</h3>
+    <p class="hint">What the shop needs this week, in the unit you count stock in. The tool works out what to order from each supplier &mdash; which is not the same number, because a scheme means you pay for fewer than you receive.</p>
+
+    <div class="row3">
+      <div class="field">
+        <label for="week-name">Name <span class="hint">the week will do</span></label>
+        <div class="inp"><input type="text" id="week-name" placeholder="Week of 15 December"></div>
+      </div>
+      <div class="field">
+        <label for="week-date">Week of</label>
+        <div class="inp"><input type="date" id="week-date"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow tight">
+          <button class="btn primary" type="button" id="week-new">New buy-list</button>
+          <button class="btn ghost" type="button" id="week-copy">Copy last week</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table class="breakdown lines" id="week-lines"></table>
+    </div>
+
+    <div class="row3">
+      <div class="field">
+        <label for="week-add-item">Add an item</label>
+        <select id="week-add-item"></select>
+      </div>
+      <div class="field">
+        <label for="week-add-need">How many <span class="hint" id="week-add-unit"></span></label>
+        <div class="inp"><input type="text" id="week-add-need" inputmode="decimal" placeholder="240"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow tight"><button class="btn primary" type="button" id="week-add">Add to the list</button></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="week-delete">Delete this buy-list</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── price book ─────────────────────────── -->
+  <section class="panel" id="panel-prices" hidden>
+    <h3 class="sub">What each supplier charges</h3>
+    <p class="hint">One standing price per supplier per item. Enter it exactly as they quote it &mdash; per case if they quote per case &mdash; and say what one of those holds. Leave anything out and the tool will refuse to compare that line rather than guess at it.</p>
+
+    <div class="field">
+      <label for="price-supplier">Supplier</label>
+      <select id="price-supplier"></select>
+    </div>
+    <p class="basisline" id="price-terms"></p>
+
+    <div class="tablewrap">
+      <table class="breakdown prices" id="price-grid"></table>
+    </div>
+
+    <h3 class="sub">Add or change a price</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="price-item">Item</label>
+        <select id="price-item"></select>
+      </div>
+      <div class="field">
+        <label for="price-amount">Price <span class="hint" id="price-currency"></span></label>
+        <div class="inp"><input type="text" id="price-amount" inputmode="decimal" placeholder="228.00"></div>
+      </div>
+      <div class="field">
+        <label for="price-quoted-on">Quoted on <span class="hint">when you took it down</span></label>
+        <div class="inp"><input type="date" id="price-quoted-on"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="price-unit">Per <span class="hint">their unit, not yours</span></label>
+        <div class="inp"><input type="text" id="price-unit" placeholder="case"></div>
+      </div>
+      <div class="field">
+        <label for="price-pack">One of those holds <span class="hint" id="price-pack-unit">leave blank if the same unit</span></label>
+        <div class="inp"><input type="text" id="price-pack" inputmode="decimal" placeholder="24"></div>
+      </div>
+      <div class="field">
+        <label for="price-discount">Trade discount <span class="hint">per cent off the list price</span></label>
+        <div class="inp has-suf"><input type="text" id="price-discount" inputmode="decimal" placeholder="0"><span class="suf">%</span></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="price-tax-mode">Tax footing <span class="hint">as they quote it</span></label>
+        <select id="price-tax-mode">
+          <option value="notStated">Not stated &mdash; they did not say</option>
+          <option value="exclusive">Before tax</option>
+          <option value="inclusive">Inclusive of tax</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price-tax-rate">At what rate <span class="hint">leave blank if they did not say</span></label>
+        <div class="inp has-suf"><input type="text" id="price-tax-rate" inputmode="decimal" placeholder="18"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="price-note">Note</label>
+        <div class="inp"><input type="text" id="price-note" placeholder="rate on the printed sheet"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="scheme-buy">Scheme: buy <span class="hint">in their unit</span></label>
+        <div class="inp"><input type="text" id="scheme-buy" inputmode="decimal" placeholder="10"></div>
+      </div>
+      <div class="field">
+        <label for="scheme-free">&hellip; get free</label>
+        <div class="inp"><input type="text" id="scheme-free" inputmode="decimal" placeholder="1"></div>
+      </div>
+      <div class="field">
+        <label for="scheme-min">&hellip; on orders of at least <span class="hint">blank = no minimum</span></label>
+        <div class="inp"><input type="text" id="scheme-min" inputmode="decimal" placeholder="12"></div>
+      </div>
+    </div>
+    <p class="hint" id="scheme-preview"></p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="price-save">Save this price</button>
+      <button class="btn ghost" type="button" id="price-clear">Clear the form</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── suppliers ─────────────────────────── -->
+  <section class="panel" id="panel-suppliers" hidden>
+    <h3 class="sub">Who you buy from, and on what terms</h3>
+    <p class="hint">Carriage, credit and minimum order are charged once an <em>order</em>, not once an item, which is exactly why a split buy-list can cost more than one big one. They belong here.</p>
+
+    <div class="tablewrap">
+      <table class="breakdown suppliers" id="supplier-table"></table>
+    </div>
+
+    <h3 class="sub">Add or change a supplier</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="sup-name">Name</label>
+        <div class="inp"><input type="text" id="sup-name" placeholder="Anand Distributors"></div>
+      </div>
+      <div class="field">
+        <label for="sup-kind">Kind</label>
+        <select id="sup-kind"></select>
+      </div>
+      <div class="field">
+        <label for="sup-place">Where <span class="hint">market, area, app</span></label>
+        <div class="inp"><input type="text" id="sup-place" placeholder="Chamarajpet"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="sup-currency">Prices in</label>
+        <select id="sup-currency"></select>
+      </div>
+      <div class="field">
+        <label for="sup-carriage">Carriage <span class="hint">how delivery sits in their price</span></label>
+        <select id="sup-carriage"></select>
+      </div>
+      <div class="field">
+        <label for="sup-carriage-fee">Carriage figure <span class="hint" id="sup-carriage-hint">per order</span></label>
+        <div class="inp"><input type="text" id="sup-carriage-fee" inputmode="decimal" placeholder="200.00"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="sup-free-above">Free carriage above <span class="hint">blank = never</span></label>
+        <div class="inp"><input type="text" id="sup-free-above" inputmode="decimal" placeholder="5000.00"></div>
+      </div>
+      <div class="field">
+        <label for="sup-credit">Credit days <span class="hint">blank = not stated</span></label>
+        <div class="inp"><input type="text" id="sup-credit" inputmode="numeric" placeholder="14"></div>
+      </div>
+      <div class="field">
+        <label for="sup-min-order">Minimum order <span class="hint">blank = none</span></label>
+        <div class="inp"><input type="text" id="sup-min-order" inputmode="decimal" placeholder="2000.00"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="sup-save">Save supplier</button>
+      <button class="btn ghost" type="button" id="sup-clear">Clear the form</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── items ─────────────────────────── -->
+  <section class="panel" id="panel-items" hidden>
+    <h3 class="sub">What you buy</h3>
+    <p class="hint">In the unit <em>you</em> count stock in. Suppliers who quote in cases, bags or cartons are converted on their own stated pack size, and refused where nobody stated one.</p>
+    <div class="tablewrap">
+      <table class="breakdown items" id="item-table"></table>
+    </div>
+
+    <h3 class="sub">Add or change an item</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="item-code">Your code</label>
+        <div class="inp"><input type="text" id="item-code" placeholder="PG80"></div>
+      </div>
+      <div class="field">
+        <label for="item-name">Name</label>
+        <div class="inp"><input type="text" id="item-name" placeholder="Parle-G 80g"></div>
+      </div>
+      <div class="field">
+        <label for="item-unit">You count it in</label>
+        <div class="inp"><input type="text" id="item-unit" placeholder="packet"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="item-spec">Spec <span class="hint">grade, brand, size</span></label>
+        <div class="inp"><input type="text" id="item-spec" placeholder="80g, carton of 24"></div>
+      </div>
+      <div class="field">
+        <label for="item-note">Note</label>
+        <div class="inp"><input type="text" id="item-note"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="item-save">Save item</button>
+      <button class="btn ghost" type="button" id="item-clear">Clear the form</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── settings ─────────────────────────── -->
+  <section class="panel" id="panel-settings" hidden>
+    <h3 class="sub">The basis every comparison is struck on</h3>
+    <p class="hint">Printed above every figure this tool produces. A total from here means nothing without it.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="set-currency">Currency</label>
+        <select id="set-currency"></select>
+      </div>
+      <div class="field">
+        <label for="set-tax">Tax footing</label>
+        <select id="set-tax">
+          <option value="exclusive">Before tax</option>
+          <option value="inclusive">Inclusive of tax</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="set-delivery">Carriage</label>
+        <select id="set-delivery">
+          <option value="delivered">Delivered to the shop</option>
+          <option value="collected">Goods only &mdash; you fetch it</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 class="sub">Your own cost of money</h3>
+    <div class="note strong">
+      <p><strong>Credit days are not priced until you give this tool a rate.</strong> Thirty days to pay is worth money, but how much depends on what money costs <em>you</em> &mdash; your overdraft, your moneylender, what you would otherwise do with the cash. This tool does not know that and will not invent it.</p>
+      <p>Leave the rate at nought and credit days are shown as a column of their own, with the comparison stating in words that it ignores them. Put your own rate in and credit is valued on its own line, never inside a landed price.</p>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="set-finance">Your cost of money <span class="hint">a year, simple</span></label>
+        <div class="inp has-suf"><input type="text" id="set-finance" inputmode="decimal" placeholder="0"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="set-credit-ref">Treat this as par <span class="hint">the usual terms</span></label>
+        <div class="inp has-suf"><input type="text" id="set-credit-ref" inputmode="numeric" placeholder="0"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="set-stale">Call a price stale after <span class="hint">days since you took it down</span></label>
+        <div class="inp has-suf"><input type="text" id="set-stale" inputmode="numeric" placeholder="30"><span class="suf">days</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">The shop</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="set-shop">Name <span class="hint">printed on the buy-list</span></label>
+        <div class="inp"><input type="text" id="set-shop"></div>
+      </div>
+      <div class="field">
+        <label for="set-place">Where</label>
+        <div class="inp"><input type="text" id="set-place"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="set-save">Save settings</button>
+    </div>
+
+    <h3 class="sub">Where your prices are kept</h3>
+    <p class="hint" id="set-data-file"></p>
+    <div class="note">
+      <p>Five suppliers&rsquo; rates to one shop is commercially sensitive to every one of them. The file above is written readable by the account that runs this tool and nobody else on the machine. Nothing is sent anywhere: this tool makes no outbound network connection of any kind, has no account, and has no price feed.</p>
+      <p>If you back that file up or put it on a shared drive, whoever can read it can read every rate in it.</p>
+    </div>
+  </section>
+
+  <p class="foot-note">
+    Rounding is <strong>half away from zero</strong>, applied once per figure; a total is the sum of the rounded figures above it. Money is held as whole paise or centavos &mdash; never as a binary fraction &mdash; and quantities as whole thousandths of their unit. Nothing here is a tax rate, a scheme or a term this tool asserts: every figure comes off a price somebody gave you.
+  </p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> &middot; MIT licence &middot; runs on your machine, sends nothing</span>
+    <span>Comparing one-off quotes for a job instead? <a href="https://sreenivas-sadhu-prabhakara.github.io/quoteblast-multi-dealer-material-rfq/">QuoteBlast</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

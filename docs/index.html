@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Supplier Price Compare (Landed) &middot; Open MSME</title>
+<meta name="description" content="A free, single-binary tool for kirana, sari-sari and small grocers in India and the Philippines: keep every supplier's standing price, see the true landed price of each once schemes, free goods, pack sizes, tax and carriage are counted, and build the week's split buy-list — with a flat refusal to compare prices that cannot be reconciled.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Landed Price <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail &middot; kirana, sari-sari and small grocers &middot; India and the Philippines</p>
+    <h1>The cheapest source changes every week, and it is never the lowest number on the sheet</h1>
+    <p class="lede">&ldquo;Buy 10 get 1 free&rdquo; means you pay for ten and receive eleven: &#8377;10.00 a packet is &#8377;9.09 landed, and it beats &#8377;9.80 flat. A case at &#8377;240 is cheap or dear depending on whether it holds twenty-four packets or twenty, and nobody wrote it down. A &#8377;200 delivery charge is nothing on a full order and everything on a quarter of one. This tool counts all of it, shows every step, and <strong>refuses to compare what cannot be reconciled</strong>.</p>
+    <div class="who">
+      <span class="pill">Kirana, sari-sari, small self-service grocers</span>
+      <span class="pill reg">No rate, scheme or term is asserted anywhere &mdash; every figure is one you entered</span>
+      <span class="pill">One binary, runs on your own machine, sends nothing</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It keeps each supplier&rsquo;s <strong>standing price</strong> for each thing you buy &mdash; the rate, the unit they quote in, what one of those holds, the tax footing, the trade discount and the scheme &mdash; together with the terms that are charged once an <em>order</em> rather than once an item: carriage, credit and minimum order.</p>
+    <p>Then, each week, you write what the shop needs. The tool puts every supplier&rsquo;s price onto one stated footing, shows the true landed price from each source side by side with the working behind every figure, and builds the buy-list two ways: <strong>each item routed to its cheapest source</strong>, and <strong>the whole list from one supplier</strong>. Both are shown, with what each assumes, because the split is not always the cheaper order.</p>
+
+    <h2>The four terms that move the price, in order of how often they are missed</h2>
+
+    <h3>1. Free goods, which almost nobody counts</h3>
+    <p>&ldquo;Buy ten get one free&rdquo; is eleven for the price of ten: a shade over nine per cent, which is more than most trade discounts on the same sheet. The tool folds it into the landed unit price, and it does the arithmetic properly:</p>
+    <ul>
+      <li><strong>You pay for fewer than you receive.</strong> Needing twenty-five under &ldquo;buy ten get one free&rdquo; means ordering <em>twenty-three</em>, not twenty-five: twenty-three paid earns two free. Paying for all twenty-five hands the supplier two for nothing, and the tool says so on the order line.</li>
+      <li><strong>The part that does not fill another bundle earns nothing.</strong> On that same order, three of the twenty-three earn no free goods at all, and the derivation says it in words rather than pro-rating the discount across the whole order.</li>
+      <li><strong>A minimum means a minimum.</strong> &ldquo;Buy ten get one free, on orders of twelve or more&rdquo; gives an order of ten <em>nothing</em> &mdash; not a share of it, not the scheme on the part above the minimum. Nothing. Applying it anyway overstates the discount on exactly the small orders a one-shop grocer places.</li>
+      <li><strong>Over-supply is reported, not hidden.</strong> Where the bundles force extra stock in, the sheet says how much. It is real stock the shop has paid for and will sell, so the landed price is struck over everything that turns up.</li>
+    </ul>
+
+    <h3>2. Carriage, which is charged once an order and not once an item</h3>
+    <p>This is why the split buy-list is not automatically the cheaper one. Route three items to the cheapest source each and you may be paying two or three delivery charges where one order paid one. In the worked example below, the split wins &#8377;270.18 on the goods and <em>loses</em> &#8377;450.00 on the carriage, so the whole list from one supplier is &#8377;179.82 cheaper despite not having the best price on a single line.</p>
+    <p>Carriage is therefore <strong>never</strong> inside a per-unit figure. It is counted once per supplier in the totals, and every landed price says so. A free-delivery threshold is judged on the share that supplier actually wins, because a threshold the whole week&rsquo;s order would clear is not cleared by a quarter of it.</p>
+
+    <h3>3. Credit, which has a value this tool will not guess</h3>
+    <p>Thirty days to pay is worth money. <em>How much</em> depends on what money costs <strong>you</strong> &mdash; your overdraft rate, your moneylender, what else you would do with the cash. This tool does not know that and will not invent it.</p>
+    <p>So with no rate set, credit days appear as a <strong>column of their own, uncosted</strong>, and the basis line printed above every figure says in words that the comparison ignores them: a supplier giving thirty days is ranked exactly like one wanting cash. Put your own rate in and credit is valued on its own clearly-labelled line &mdash; simple interest over the days beyond par, on a 365-day year &mdash; and still never inside a &ldquo;landed&rdquo; figure.</p>
+
+    <h3>4. Pack size and tax footing, which decide whether a comparison is a comparison at all</h3>
+    <p>A case, a bag, a carton: these are containers, not measurements, and their size is whatever the supplier filled them to. A rate &ldquo;inclusive of tax&rdquo; with no rate named cannot be put beside a before-tax one. Where the tool cannot reconcile two prices without guessing, <strong>it does not guess</strong>.</p>
+
+    <h2>What it refuses to compare, and why that matters</h2>
+    <p>A wrong &ldquo;cheapest&rdquo; here is not a one-off mistake. It is a standing instruction that sends the shop&rsquo;s money to the wrong supplier <em>every week</em>. These are refused, by name, with the line kept out of the recommendation:</p>
+    <div class="featgrid">
+      <div class="feat"><h3>A case with no stated size</h3><p>Priced per carton against a shop that counts packets, and nobody said how many a carton holds. Put the pack size on the price and the line comes straight back in.</p></div>
+      <div class="feat"><h3>Tax inclusive against tax exclusive</h3><p>Reconciled where the rate is stated, refused where it is not. A price that does not say which footing it is on at all is refused outright: the gap between the two readings of the same number is the whole tax rate.</p></div>
+      <div class="feat"><h3>Delivery included against excluded</h3><p>A supplier who charges carriage but gave no figure, or whose rate already has carriage in it on a goods-only comparison. The charge is missing, not nought &mdash; and a missing charge is exactly what makes a dear supplier look cheapest.</p></div>
+      <div class="feat"><h3>A different currency</h3><p>There is no exchange rate in this tool and there is not going to be one. Two prices in different currencies are not compared here; they are refused.</p></div>
+    </div>
+
+    <h2>A supplier who has not quoted is not an expensive supplier</h2>
+    <p>This is the quietest way a comparison tool misleads, so it is handled explicitly everywhere:</p>
+    <ul>
+      <li>A supplier with no price for an item reads <strong>&ldquo;not quoted&rdquo;</strong> &mdash; never nought, never a blank that ranks last, never a reason to drop them from the other lines.</li>
+      <li>Every line says <strong>how much of the comparison was actually a comparison</strong>: &ldquo;2 prices of 4 compared &middot; not quoted by GrowSari App &middot; not comparable: Krishna Traders&rdquo;. Cheapest-of-two is a different claim from cheapest-of-four, and the sheet makes the difference visible.</li>
+      <li>The buy-list carries it through to the <strong>order line and the exported CSV</strong>, so a sheet somebody takes to the market cannot read as the market&rsquo;s verdict when it was two suppliers&rsquo; opinion.</li>
+      <li>A supplier excluded for a basis mismatch is listed under <em>&ldquo;Not in the comparison &mdash; and NOT because they are dear&rdquo;</em>, with the fixable reason.</li>
+      <li>An <strong>empty price book produces no recommendation</strong>, said in words: &ldquo;An empty comparison is not a clean bill of health.&rdquo; A tool that reads as &ldquo;no cheaper source found&rdquo; when nobody has entered a price is worse than useless.</li>
+    </ul>
+
+    <h2>A worked example</h2>
+    <p>A shop needs 240 packets of biscuits, 50 kg of atta and 20 litres of oil. Four sources, compared before tax, delivered to the shop, in rupees, with credit listed and not priced.</p>
+<pre><code>                   Anand Distributors   Bharath Cash &amp; Carry   GrowSari App      Krishna Traders
+                   carriage ₹200/order  carriage ₹450/order    carriage in rate  NOT COMPARABLE
+                   14 days, not priced  cash on delivery       7 days            carriage basis
+                                                                                 never stated
+
+PG80  240 packets  ₹9.80 / packet       ₹9.09 / packet         NOT COMPARABLE    NOT COMPARABLE
+                   ₹2,352.00            ₹2,181.82              priced per carton
+                                        10 cases → 11 free-    and nobody said
+                                        goods in; 24 packets   how many packets
+                                        over the week's need   one carton holds
+
+ATTA     50 kg     ₹40.00 / kg          ₹41.00 / kg            NOT COMPARABLE    NOT COMPARABLE
+                   ₹2,000.00            ₹2,050.00              the price does not
+                                                               say whether it is
+                                                               before tax or not
+
+OIL   20 litres    ₹150.00 / litre      ₹145.00 / litre        NOT QUOTED        NOT COMPARABLE
+                   ₹3,000.00            ₹2,900.00
+
+Goods              ₹7,352.00            ₹7,131.82              no total          no total
+Carriage             ₹200.00              ₹450.00
+TOTAL              ₹7,552.00            ₹7,581.82
+
+Split, item by item  ₹7,731.82   biscuits and oil from Bharath, atta from Anand
+One supplier         ₹7,552.00   everything from Anand  ← ₹179.82 cheaper
+
+The split wins ₹270.18 on the goods and gives back ₹450.00 in carriage,
+because 2 suppliers each charge their own.
+</code></pre>
+    <p>Note what the biscuits do. Bharath&rsquo;s &#8377;240.00 a case of twenty-four is &#8377;10.00 a packet &mdash; <em>dearer</em> than Anand&rsquo;s &#8377;9.80. With &ldquo;buy ten cases get one free&rdquo; it lands at &#8377;9.09, which is &#8377;170.18 cheaper across the week. And it still is not enough to make the split the better order.</p>
+    <p>Note also what Krishna Traders is <em>not</em>. They quote &#8377;38.00 a kilogramme for atta, the lowest number on the whole sheet. Nobody has said whether that includes carriage or whether you fetch it, so on a delivered comparison they are out &mdash; and the sheet says so under its own heading, rather than quietly ranking them first.</p>
+
+    <h2>How the figures are held</h2>
+    <ul>
+      <li><strong>Money is whole paise or centavos</strong>, never a binary fraction, with the currency on every figure in the data model and on the screen.</li>
+      <li><strong>Rounding is half away from zero</strong>, applied once per figure. A total is the sum of the already-rounded figures above it, so a total always equals the column it sits under. This is stated in the interface, in the README, and tested.</li>
+      <li><strong>Quantities are whole thousandths of their unit</strong>, and the unit is always a separate field &mdash; never part of the number.</li>
+      <li><strong>Ranking is on the exact rate</strong>, held as a rational, so a tie is a real tie rather than two figures that happened to round together.</li>
+      <li><strong>Every landed price shows its whole derivation</strong>: list price, trade discount, tax conversion with the divisor, pack-size conversion, scheme, free goods, and where carriage went. Click any figure in the tool to open it.</li>
+    </ul>
+
+    <h2>Your suppliers&rsquo; prices stay yours</h2>
+    <p>Five suppliers&rsquo; rates to one shop is commercially sensitive to every one of them. The price book is a plain JSON file on your own machine, written readable by the account that runs the tool and nobody else on it. The tool makes <strong>no outbound network connection of any kind</strong>: no telemetry, no update check, no price feed, no account. Exported file names carry nothing about the shop or its suppliers.</p>
+    <p>If you back that file up or put it on a shared drive, whoever can read it can read every rate in it. That is the whole of the security model, and it is stated here so that it can be relied on.</p>
+
+    <h2>Install and run</h2>
+    <ol class="steps">
+      <li>Install Go 1.25 or later.</li>
+      <li><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/supplier-price-compare-landed.git</code></li>
+      <li><code>cd supplier-price-compare-landed &amp;&amp; go build .</code></li>
+      <li><code>./supplier-price-compare-landed</code> and open <code>http://127.0.0.1:8080</code>.</li>
+    </ol>
+    <p>It listens on the loopback address only. <code>-addr</code> moves it and <code>-data</code> points the price book somewhere else &mdash; a folder that is already backed up, or a pen drive that goes home at night.</p>
+<pre><code>go test ./...        # the arithmetic, the refusals, both award shapes
+gofmt -l . &amp;&amp; go vet ./...
+</code></pre>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not send an order, an enquiry or a message to anybody. It builds the list; you place the order.</li>
+      <li>It knows nothing about anybody&rsquo;s stock. Every award assumes the supplier can actually supply what they list, on the day.</li>
+      <li>It asserts no tax rate, no scheme, no carriage charge and no credit term. Every one of them comes off a price somebody gave you, and a price nobody has refreshed is flagged with its age.</li>
+      <li>It is not an inventory system, a purchase ledger or a statutory register, and it makes no claim to be tamper-evident. A price list is a working document and prices are corrected in place.</li>
+      <li>It does not convert currencies, and it does not sync between devices.</li>
+    </ul>
+
+    <h2>The companion tool</h2>
+    <p>This one is for a <strong>standing</strong> price list and the weekly buy-list that comes off it. For a <strong>one-off</strong> enquiry &mdash; sending a materials list to several dealers for a job and comparing what comes back &mdash; see <a href="https://sreenivas-sadhu-prabhakara.github.io/quoteblast-multi-dealer-material-rfq/">QuoteBlast</a>, which solved the same normalisation discipline for quotations and whose refusal rules this tool deliberately shares rather than reinvents.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> &middot; MIT licence</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/supplier-price-compare-landed">Source on GitHub</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
